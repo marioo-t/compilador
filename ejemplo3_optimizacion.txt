@@ -1,0 +1,70 @@
+// =====================================================
+// DEMO: Optimizacion de Codigo (Partes 7 y 8)
+//
+// INSTRUCCIONES:
+//   1. Carga este archivo y presiona Siguiente Paso
+//      hasta llegar a la pestana 7 (Cod. Intermedio)
+//   2. Cuenta las instrucciones TAC generadas
+//   3. Ve a la pestana 8 (Optimizado)
+//   4. Observa como se eliminan instrucciones y
+//      se reemplazan calculos por sus resultados
+//
+// QUE OPTIMIZACIONES SE APLICAN AQUI:
+//   - Constant Folding : 2+3 se convierte en 5
+//   - Constant Propagation: a=5 se sustituye en b=a*4
+//   - Dead Code Elimination: temporales t0,t1... se eliminan
+//   - Strength Reduction: x*0 -> 0, x+0 -> x, x*1 -> x
+// =====================================================
+
+
+// --- BLOQUE 1: Constant Folding puro ---
+// Cada operacion con literales genera un temporal en TAC
+// que desaparece en la version optimizada
+
+int a = 2 + 3;
+int b = 10 - 4;
+int c = 3 * 6;
+int d = 20 / 4;
+
+
+// --- BLOQUE 2: Constant Propagation encadenada ---
+// El optimizador conoce el valor de a,b,c,d
+// y los sustituye sin emitir operaciones
+
+int e = a + b;
+int f = c - d;
+int total = e * 2;
+
+
+// --- BLOQUE 3: Strength Reduction ---
+// Estas operaciones se simplifican por reglas algebraicas:
+//   x * 0 = 0   |   x * 1 = x   |   x + 0 = x
+
+int neutro   = total + 0;
+int cero     = total * 0;
+int identico = total * 1;
+
+
+// --- BLOQUE 4: Condicional con valor ya conocido ---
+// El compilador ya sabe que total > 10 es verdadero,
+// lo que puede verse en el optimizado como t = true
+
+if (total > 10) {
+    print("Optimizacion aplicada correctamente");
+} else {
+    print("Esta rama no se alcanzara");
+}
+
+
+// --- BLOQUE 5: Ciclo con limite constante ---
+// limite = 2+1 se pliega a 3 en el optimizado
+
+int i = 0;
+int limite = 2 + 1;
+
+while (i < limite) {
+    print("Iteracion del ciclo");
+    i = i + 1;
+}
+
+print("Fin - compara pestanas 7 y 8");

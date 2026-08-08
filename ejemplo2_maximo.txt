@@ -1,0 +1,50 @@
+// ============================================
+// EJEMPLO 2: Maximo de tres numeros
+// Muestra anidamiento de if-else
+// ============================================
+
+int x = 42;
+int y = 17;
+int z = 35;
+
+int maximo = x;
+
+// Comparar x con y
+if (y > maximo) {
+    maximo = y;
+} else {
+    print("x es mayor o igual que y");
+}
+
+// Comparar maximo actual con z
+if (z > maximo) {
+    maximo = z;
+} else {
+    print("El maximo no es z");
+}
+
+// Verificar el rango del maximo
+if (maximo > 40) {
+    print("El numero maximo es grande (mayor a 40)");
+} else {
+    print("El numero maximo es mediano");
+}
+
+// Ciclo para contar cuantos numeros superan 30
+int contador = 0;
+int i = 0;
+
+while (i < 1) {
+    if (x > 30) {
+        contador = contador + 1;
+    }
+    if (y > 30) {
+        contador = contador + 1;
+    }
+    if (z > 30) {
+        contador = contador + 1;
+    }
+    i = i + 1;
+}
+
+print("Analisis de tres numeros completado");

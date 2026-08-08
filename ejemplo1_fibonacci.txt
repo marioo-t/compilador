@@ -1,0 +1,35 @@
+// ============================================
+// EJEMPLO 1: Serie de Fibonacci (primeros pasos)
+// Carga este archivo con el boton "Abrir..."
+// ============================================
+
+// Los dos primeros terminos
+int a = 0;
+int b = 1;
+int c = 0;
+
+print("Inicio de la serie Fibonacci:");
+
+// Iteracion 1: c = a + b = 1
+c = a + b;
+a = b;
+b = c;
+
+// Iteracion 2: c = 1 + 1 = 2
+c = a + b;
+a = b;
+b = c;
+
+// Iteracion 3: c = 2 + 1 = 3  (en realidad 1+2)
+c = a + b;
+a = b;
+b = c;
+
+// Verificar si llegamos a un valor mayor a 2
+if (a > 2) {
+    print("Fibonacci supero 2");
+} else {
+    print("Fibonacci aun es menor o igual a 2");
+}
+
+print("Calculo de Fibonacci completado");
